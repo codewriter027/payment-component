@@ -1,0 +1,161 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background-color: hsl(240, 78%, 98%);
+    background-image: url('./images/bg-top.svg'), url('./images/bg-bottom.svg');
+    background-position: top right, bottom left;
+    background-repeat: no-repeat, no-repeat;
+    background-size: 70%, 35%, cover;
+}
+
+.head{
+    font-weight: 900;
+}
+.head h1{
+    color: hsl(232, 13%, 33%);
+}
+
+.switchContainer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.switchContainer span{
+    font-size: 12px;
+    color: hsl(233, 13%, 49%);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+  margin: 15px 20px;
+}
+
+.switch input {
+  opacity: 0; /* hide default checkbox */
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: hsl(237, 73%, 79%);
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px; width: 20px;
+  left: 4px; bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+/* When checked */
+input:checked + .slider {
+  background-color: hsl(238, 63%, 64%);
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+.cardContainer{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.card{
+    color: hsl(233, 13%, 49%);
+    background-color: white;
+    margin: 10px 0px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 1px 1px 10px 1px hsl(240, 78%, 98%);
+    height: max-content;
+}
+.card h1{
+    font-size: 4em;
+    font-weight: 900;
+    color: hsl(232, 13%, 33%);
+    margin: 5px 0px 25px 0px;
+}
+.card span{
+    font-weight: 700;
+    font-size: 15px;
+}
+hr{
+    margin: 20px 0px;
+}
+.card button{
+    width: 100%;
+    height: 50px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(to right, hsl(237, 73%, 79%), hsl(238, 63%, 64%));
+    cursor: pointer;
+}
+.card button:active{
+    color: hsl(238, 63%, 64%);
+    border: 1px solid hsl(238, 63%, 64%);
+    background: white;
+}
+
+.chosen{
+    color: white;
+    background: linear-gradient(to bottom, hsl(237, 73%, 79%), hsl(238, 63%, 64%));
+}
+.chosen h1{
+    color: white;
+}
+.chosen button{
+    background: white;
+    color: hsl(238, 63%, 64%);
+}
+.chosen button:active{
+    background: none;
+    color: white;
+    border: 1px solid white;
+}
+
+
+@media (min-width:500px) {
+    body{
+        background-size: 30%, 20%;
+    }
+    .cardContainer{
+        flex-direction: row;
+        width: max-content;
+    }
+    .card{
+        width: 350px;
+    }
+    .chosen{
+        margin: 0px 30px;
+    }
+}
